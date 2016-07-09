@@ -9,7 +9,7 @@ dplyr -
 ##### Unit Tests
 Unit tests should be pushed with working code.  Test-first coding can still be written locally, but to eventually have a successful pull request with the master branch, unit-tests would have to pass in Travis & Wercker.
 
-##### Delinting with: RStudio, formatR, lintr 
+##### Delinting with: RStudio, formatR, devtools::lint 
 There are a couple ways to pass de-linting in Travis & Wercker CI builds. 
 
 First order delinting is via RStudio - 'Code' -> 'Reformat 'Code'
