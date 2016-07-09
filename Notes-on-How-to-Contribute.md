@@ -10,11 +10,13 @@ Once CI tests are successful a pull-request can be made for review / discussion,
 
 #### Some Steps Before Pushing Commits
 
-1. Document with devtools
+1. Document with devtools::document
 2. R Build 
-3. R Check
+3. R Check 
 4. R Test 
-5. Delint
+5. Delint (see delint section).
+
+Steps 2-3 can be performed in RStudio, or devtools at the command line.
 
 ##### Documenting functions, NAMESPACE, DESCRIPTION
 
