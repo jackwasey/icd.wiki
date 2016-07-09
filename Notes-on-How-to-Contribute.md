@@ -1,9 +1,12 @@
 ### Notes About How to Contribute
 
-Fork the icd project, and clone it to your local machine.
+To begin please fork the icd project, and clone it to your local machine.
+
 You can develop on your local and then push your commit to the remote fork.  
-The project uses Continuous Integration, so once pushed you'll get the alert if it passed or needs some adjustment.
-A pull-request can be made for review, and someone will merge it to the main project.
+
+The project uses Continuous Integration, so when your work is pushed you'll get automatic alert if it passed the builds or needs adjustment. Check the log-files for clues.
+
+Once CI tests are successful a pull-request can be made for review / discussion, and someone will merge it to the main project.
 
 #### Some Steps Before Pushing Commits
 
