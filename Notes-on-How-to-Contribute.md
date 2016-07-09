@@ -24,10 +24,10 @@ You may use devtools::document before pushing to remote to pass checks on docume
 
 ##### Use of External Packages
 
+You may want to ensure packages used in your code have appropriate entries in DESCRIPTION and NAMESPACE files.
+
 dplyr - is a highly popular package that creates optimized functional verbs like 'filter', 'group_by', 'left_join', on data.frames or data.tables.  The issue here is variables via Non-Standard Evaluation w.r.t. to R check package, and Travis & Wercker.  Suggestion is to use standard-evaluation where possible, and then the globalVariables workaround:
 http://www.r-bloggers.com/non-standard-evaluation-and-standard-evaluation-in-dplyr/
-
-You may want to ensure packages used in your code have appropriate entries in DESCRIPTION and NAMESPACE files.
 
 ##### Unit Tests
 Unit-tests will have to pass in Travis & Wercker for the merge/pull requests to be successful, soUnit tests should be pushed with working code.  Therefore, if you like the 'test-first' coding style you may weigh the number of tests you write at a time with 'integrating often'.
