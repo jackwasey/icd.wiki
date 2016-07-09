@@ -2,10 +2,14 @@ Welcome to the icd9 wiki!
 
 ### How to Contribute
 
-#### Tests
+##### Using External Packages
 
-#### lintr
+dplyr - 
 
-#### devtools::document
+##### Tests
 
-#### Travis & Wercker
+##### Delinting with: RStudio, lintr
+
+##### Documentation via devtools::document
+
+##### Travis & Wercker Continuous Integration
