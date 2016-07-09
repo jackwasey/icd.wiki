@@ -1,20 +1,46 @@
 ### Notes About How to Contribute
 
-##### Using External Packages
+Fork the icd project, and clone it to your local machine.
+You can develop on your local and then push your commit to the remote fork.  
+The project uses Continuous Integration, so once pushed you'll be alerted if you've passed.
+A pull-request can be made for review, and then someone will merge it to the main project.
 
-dplyr - 
+#### Some Steps Before Pushing Commits
+
+1. Document with devtools
+2. R Build 
+3. R Check
+4. R Test 
+5. Delint
+
+##### Documenting functions, NAMESPACE, DESCRIPTION
+
+If you follow the commenting convention of Roxygen2 then devtools::document will help generate the documentation, and export functions to the NAMESPACE file.  
+
+You may use devtools::document before pushing to remote to pass checks on documentation.
+
+##### Use of External Packages
+
+dplyr - is a highly popular package that creates optimized functional verbs like 'filter', 'group_by', 'left_join', on data.frames or data.tables.  The issue here is variables via Non-Standard Evaluation w.r.t. to R check package, and Travis & Wercker.  Suggestion is to use standard-evaluation where possible, and then the globalVariables workaround:
+http://www.r-bloggers.com/non-standard-evaluation-and-standard-evaluation-in-dplyr/
+
+You may want to ensure packages used in your code have appropriate entries in DESCRIPTION and NAMESPACE files.
 
 ##### Unit Tests
-Unit tests should be pushed with working code.  Unit-tests will have to pass in Travis & Wercker for the merge/pull requests to be successful, so if you like the 'test-first' coding style weigh the number of tests you write at one time with committing 'early and often'.
+Unit-tests will have to pass in Travis & Wercker for the merge/pull requests to be successful, soUnit tests should be pushed with working code.  Therefore, if you like the 'test-first' coding style you may weigh the number of tests you write at a time with 'integrating often'.
 
 ##### Delinting with: RStudio, formatR, devtools::lint 
-There are a couple ways to pass de-linting in Travis & Wercker CI builds. 
+There are a couple ways to pass de-linting in Travis & Wercker CI builds.
 
-A first stab at delinting can be done via RStudio - 'Code' -> 'Reformat 'Code'
-Then the package devtools::lint (or package lintr) is used in Travis & Werker tests.
-The package formatR is handy to format R. It can format a directory, whatever is in your clipboard or in a shiny app. It can replace = with <-
+See: https://github.com/jackwasey/icd/pull/87
 
+A first stab at delinting can be done via RStudio - 'Code' -> 'Reformat 'Code' (ctrl-shift-A)
+Then the package devtools::lint (or the package lintr) can be used. This is the same lint check used in Travis / Werker.
 
-##### Documentation via devtools::document
+The package formatR is handy tool, it can format a directory, whatever is in your clipboard or via its shiny app UI. It can replace = with <-, although it can have trouble with magrittr. 
 
-##### Travis & Wercker Continuous Integration
+##### Use of RStudio Build Functionality
+
+1. Build & Reload
+2. Check
+3. Test 
