@@ -6,7 +6,8 @@ Welcome to the icd9 wiki!
 
 dplyr - 
 
-##### Tests
+##### Unit Tests
+Unit tests should be pushed with working code.  Test-first coding can still be written locally, but for eventually making a pull request the unit-tests would have to pass in Travis & Wercker.
 
 ##### Delinting with: RStudio, lintr
 
