@@ -2,8 +2,8 @@
 
 Fork the icd project, and clone it to your local machine.
 You can develop on your local and then push your commit to the remote fork.  
-The project uses Continuous Integration, so once pushed you'll be alerted if you've passed.
-A pull-request can be made for review, and then someone will merge it to the main project.
+The project uses Continuous Integration, so once pushed you'll get the alert if it passed or needs some adjustment.
+A pull-request can be made for review, and someone will merge it to the main project.
 
 #### Some Steps Before Pushing Commits
 
