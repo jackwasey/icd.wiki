@@ -1,5 +1,3 @@
-### How to Contribute
-
 Thanks for contributing. Following Hadley Wickham recommendations for most things will make it easier to accept contributions to the package. His free online books on R coding and packaging are essential resources. This document contains some specific 'icd' things to help get you started.
 
 Fork the icd project, and clone it to your local machine. Develop locally and then push your commits to your fork on github. The project uses continuous integration, so when your work is pushed you'll get automatic alert if it passed the builds or needs adjustment. Both Wercker and Travis are used because they able to do different checks. One may pass when the other fails.
