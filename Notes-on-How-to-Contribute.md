@@ -1,51 +1,30 @@
-### Notes About How to Contribute
+### How to Contribute
 
-To begin please fork the icd project, and clone it to your local machine.
+Thanks for contributing. Following Hadley Wickham recommendations for most things will make it easier to accept contributions to the package. His free online books on R coding and packaging are essential resources. This document contains some specific 'icd' things to help get you started.
 
-You can develop on your local and then push your commit to the remote fork.  
+Fork the icd project, and clone it to your local machine. Develop locally and then push your commits to your fork on github. The project uses continuous integration, so when your work is pushed you'll get automatic alert if it passed the builds or needs adjustment. Both Wercker and Travis are used because they able to do different checks. One may pass when the other fails.
 
-The project uses Continuous Integration, so when your work is pushed you'll get automatic alert if it passed the builds or needs adjustment. Check the log-files for clues.
+Once CI tests are successful a pull request can be made for review and discussion before merging into the master branch. CRAN releases are every few months, so initially your code will only be available to people using the github version of 'icd'.
 
-Once CI tests are successful a pull-request can be made for review / discussion, and someone will merge it to the main project.
+#### Before pushing commits or submitting pull requests.
 
-#### Some Steps Before Pushing Commits
-
-1. Document with devtools::document
-2. R Build 
-3. R Check 
-4. R Test 
-5. Delint (see delint section).
-
-Steps 2-3 can be performed in RStudio, or devtools at the command line.
-
-##### Documenting functions, NAMESPACE, DESCRIPTION
-
-If you follow the commenting convention of Roxygen2 then devtools::document will help generate the documentation, and export functions to the NAMESPACE file.  
-
-You may use devtools::document before pushing to remote to pass checks on documentation.
+Use the work flow recommended by Hadley Wickham. http://r-pkgs.had.co.nz/check.html
+This package is heavily influenced by his recommendations. Before submitting a pull request, the package should pass full CRAN check, all tests and lints, and include new tests which cover any new code.
 
 ##### Use of External Packages
 
-You may want to ensure packages used in your code have appropriate entries in DESCRIPTION and NAMESPACE files.
-
-dplyr - is a highly popular package that creates optimized functional verbs like 'filter', 'group_by', 'left_join', on data.frames or data.tables.  The issue here is variables via Non-Standard Evaluation w.r.t. to R check package, and Travis & Wercker.  A suggestion is to use standard-evaluation where possible, and then the globalVariables workaround:
-http://www.r-bloggers.com/non-standard-evaluation-and-standard-evaluation-in-dplyr/
+_Please avoid using additional external packages, as these often pull in a storm of new dependencies (and thus scope for bugs). Usually a fast enough and clean solution can be found using base R, or the packages already included._ I'm pleased that many people have contributed code, but if each person depends on a particular favourite package, the dependency tree will soon balloon.
 
 ##### Unit Tests
-Unit-tests will have to pass in Travis & Wercker for the merge/pull requests to be successful, soUnit tests should be pushed with working code.  Therefore, if you like the 'test-first' coding style you may weigh the number of tests you write at a time with 'integrating often'.
+Unit-tests will have to pass in Travis & Wercker for the merge/pull requests to be successful. Please push unit tests with working code. If you write tests before code, run tests locally until they pass, then create pull request. All new code will need unit tests. If you find a bug, please make a reproducible example in the form of a 'testthat' test.
 
 ##### Delinting with: RStudio, formatR, devtools::lint 
-There are a couple ways to pass de-linting in Travis & Wercker CI builds.
 
-See: https://github.com/jackwasey/icd/pull/87
+Linting seems a pain, but consistency in code from multiple contributors makes the package easier to change in the future, and catches some bugs. See the Jim Hester's 'lintr' package documentation. It is best to use Rstudio hints to do this as you go along, but this won't catch everything.
 
 A first stab at delinting can be done via RStudio - 'Code' -> 'Reformat 'Code' (ctrl-shift-A)
-Then the package devtools::lint (or the package lintr) can be used. This is the same lint check used in Travis / Werker.
+Then the package devtools::lint (or the package lintr) can be used. This is the same lint check used in Travis / Wercker.
 
 The package formatR is handy tool, it can format a directory, whatever is in your clipboard or via its shiny app UI. It can replace = with <-, although it can have trouble with magrittr. 
 
-##### Use of RStudio Build Functionality
-
-1. Build & Reload
-2. Check
-3. Test 
+See: https://github.com/jackwasey/icd/pull/87
