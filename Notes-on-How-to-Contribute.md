@@ -11,7 +11,7 @@ This package is heavily influenced by his recommendations. Before submitting a p
 
 ##### Use of External Packages
 
-_Please avoid using additional external packages, as these often pull in a storm of new dependencies (and thus scope for bugs). Usually a fast enough and clean solution can be found using base R, or the packages already included._ I'm pleased that many people have contributed code, but if each person depends on a particular favourite package, the dependency tree will soon balloon.
+_Please avoid using additional external packages, as these often pull in a storm of new dependencies (and thus increase scope for bugs). Usually a fast enough and clean solution can be found using base R, or the packages already included._ I'm pleased that many people have contributed code, but if each person depends on a particular favourite package, the dependency tree will soon balloon.
 
 ##### Unit Tests
 Unit-tests will have to pass in Travis & Wercker for the merge/pull requests to be successful. Please push unit tests with working code. If you write tests before code, run tests locally until they pass, then create pull request. All new code will need unit tests. If you find a bug, please make a reproducible example in the form of a 'testthat' test.
