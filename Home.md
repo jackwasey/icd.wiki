@@ -1,3 +1,3 @@
-Welcome to the icd9 wiki!
+Welcome to the icd wiki!
 
 See [[How to Contribute]]
